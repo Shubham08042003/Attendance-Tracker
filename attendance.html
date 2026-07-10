@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attendance Tracker</title>
+  <link rel="stylesheet" href="attendance.css" />
+  <!-- Google Font: Sora for headings, DM Sans for body -->
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ========== TOP HEADER ========== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">📋</span>
+        <span class="logo-text">AttendanceTracker</span>
+      </div>
+      <!-- Shows the currently selected date -->
+      <div class="header-date" id="headerDateDisplay"></div>
+    </div>
+  </header>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero-panel">
+    <div class="hero-content">
+      <div>
+        <p class="eyebrow">Smart attendance</p>
+        <h1>Attendance tracking that feels premium.</h1>
+        <p class="hero-copy">Manage student attendance with an elegant dashboard, instant status updates, and fast CSV export.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-add" type="button" onclick="document.getElementById('studentName').focus();">Add student</button>
+        <button class="btn btn-export" type="button" onclick="document.getElementById('exportBtn').click();">Export CSV</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="container">
+
+    <!-- ---- CONTROLS PANEL ---- -->
+    <section class="panel controls-panel">
+      <h2 class="panel-title">Manage Students</h2>
+
+      <!-- Date Picker: all attendance is tracked per date -->
+      <div class="control-group">
+        <label for="dateInput">Select Date</label>
+        <input type="date" id="dateInput" />
+      </div>
+
+      <!-- Add Student Form -->
+      <div class="add-student-form">
+        <div class="control-group">
+          <label for="studentName">Student Name</label>
+          <input type="text" id="studentName" placeholder="e.g. Priya Sharma" />
+        </div>
+        <div class="control-group">
+          <label for="rollNumber">Roll Number</label>
+          <input type="text" id="rollNumber" placeholder="e.g. CS-042" />
+        </div>
+        <button class="btn btn-add" id="addStudentBtn">+ Add Student</button>
+      </div>
+
+      <!-- Error message shown when inputs are invalid -->
+      <p class="error-msg" id="errorMsg"></p>
+    </section>
+
+    <!-- ---- SUMMARY STRIP ---- -->
+    <section class="summary-strip" id="summaryStrip">
+      <div class="summary-card">
+        <span class="summary-number" id="totalStudents">0</span>
+        <span class="summary-label">Students</span>
+      </div>
+      <div class="summary-card">
+        <span class="summary-number" id="presentToday">0</span>
+        <span class="summary-label">Present Today</span>
+      </div>
+      <div class="summary-card">
+        <span class="summary-number" id="absentToday">0</span>
+        <span class="summary-label">Absent Today</span>
+      </div>
+    </section>
+
+    <!-- ---- ATTENDANCE TABLE ---- -->
+    <section class="panel table-panel">
+      <div class="table-header-row">
+        <h2 class="panel-title">Attendance Sheet</h2>
+        <!-- Export CSV button (bonus feature) -->
+        <button class="btn btn-export" id="exportBtn" title="Export attendance as CSV">
+          ⬇ Export CSV
+        </button>
+      </div>
+
+      <!-- Empty state shown when no students exist -->
+      <div class="empty-state" id="emptyState">
+        <p>No students added yet.<br/>Add a student above to get started.</p>
+      </div>
+
+      <!-- The main attendance table -->
+      <div class="table-wrapper">
+        <table id="attendanceTable">
+          <thead>
+            <tr>
+              <th>Roll No.</th>
+              <th>Name</th>
+              <th>Today's Status</th>
+              <th>Mark Attendance</th>
+              <th>Total %</th>
+              <th>Remove</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <!-- Rows are injected here by script.js -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== TOAST NOTIFICATION ========== -->
+  <!-- Small popup that appears briefly to confirm actions -->
+  <div class="toast" id="toast"></div>
+
+  <script src="attendance.js"></script>
+</body>
+</html>
